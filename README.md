@@ -49,9 +49,6 @@ allprojects {
         ...
         // Add the lines below
         maven {
-            url 'https://x.klarnacdn.net/mobile-sdk/'
-        }
-        maven {
             url 'https://x.kustomcdn.co/mobile-sdk/android/'
         }
     }
@@ -71,9 +68,9 @@ This project is licensed under
 [npm-badge]: https://img.shields.io/npm/v/react-native-kustom-inapp-sdk?style=flat-square
 [npm-url]: https://www.npmjs.com/package/react-native-kustom-inapp-sdk
 [dependency-badge]: https://img.shields.io/npm/dependency-version/react-native-kustom-inapp-sdk/peer/react-native?style=flat-square
-[dependency-url]: https://www.npmjs.com/package/react-native-klarna-inapp-sdk?activeTab=dependencies
+[dependency-url]: https://www.npmjs.com/package/react-native-kustom-inapp-sdk?activeTab=dependencies
 [platform-badge]: https://img.shields.io/badge/platform-React%20Native-lightgrey?style=flat-square
 [platform-url]: https://reactnative.dev
 [license-badge]: https://img.shields.io/github/license/Kustom-Checkout/react-native-kustom-inapp-sdk?style=flat-square
-[license-url]: https://github.com/klarna/react-native-klarna-inapp-sdk/blob/master/LICENSE
+[license-url]: https://github.com/Kustom-Checkout/react-native-kustom-inapp-sdk/blob/main/LICENSE
 [beta-url]: https://img.shields.io/badge/status-beta-orange
