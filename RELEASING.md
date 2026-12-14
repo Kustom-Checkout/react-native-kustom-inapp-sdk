@@ -29,13 +29,22 @@ Bump, then merge via PR:
 npm version <x.y.z> --no-git-tag-version
 ```
 
-Then from `main`:
+The tarball is built by the **Release package** workflow, not on your machine. It runs on
+every push to a `release/**` branch. After the merge, run it on `main` and download what it built:
 
 ```shell
-yarn install --immutable
-yarn lint && yarn typecheck && yarn test
-npm publish                                          # prepack runs `bob build` for you
-git tag v<x.y.z> && git push origin v<x.y.z>         # AFTER publish, at the published commit
+gh workflow run release-package.yml --ref main
+gh run list --workflow release-package.yml --branch main --limit 1   # note the run id
+gh run watch <run-id>
+gh run download <run-id> --name npm-package --dir /tmp/rc
+```
+
+Check it (below), then publish that file. Publishing a tarball runs no build scripts, so
+what you publish is what CI built:
+
+```shell
+npm publish /tmp/rc/react-native-kustom-inapp-sdk-<x.y.z>.tgz
+git tag v<x.y.z> <commit-the-run-built> && git push origin v<x.y.z>   # AFTER publish
 gh release create v<x.y.z> --generate-notes
 ```
 
@@ -47,8 +56,7 @@ Packaging changes break consumers even when `src/` is untouched. Do this before 
 the version number.
 
 ```shell
-npm pack --pack-destination /tmp/rc
-cd /tmp/rc && npm pack react-native-kustom-inapp-sdk@latest
+cd /tmp/rc && npm pack react-native-kustom-inapp-sdk@latest   # next to the downloaded tarball
 for f in *.tgz; do tar -tzf "$f" | sed 's|^package/||' | sort > "$f.txt"; done
 diff *.tgz.txt
 ```
@@ -62,10 +70,26 @@ Two files, pinned independently, they drift:
 
 | Platform | File | Pin |
 | --- | --- | --- |
-| iOS | `react-native-kustom-inapp-sdk.podspec` | `s.dependency 'KustomMobileSDK'` |
+| iOS | `package.json` | `kustomIosSdk` (`version` and `sha256`) |
 | Android | `android/build.gradle` | `com.kustom.mobile.sdk:kustom-mobile-sdk` |
 
 The podspec's own version comes from `package.json` — nothing to bump there.
+
+### The bundled iOS SDK
+
+CocoaPods trunk is read-only, so KustomMobileSDK ships inside the npm package instead of
+being a pod dependency. `prepack` downloads it from the CDN and verifies the checksum.
+Take both values from
+[kustom-mobile-sdk-spm](https://github.com/Kustom-Checkout/kustom-mobile-sdk-spm)'s
+`Package.swift` at the release tag, and check that its Klarna version still matches the
+`KlarnaMobileSDK` dependency in the podspec.
+
+For a local iOS build, run `yarn fetch:ios-sdk` before `pod install`.
+
+Move to pulling the SDK through Swift Package Manager when either:
+
+- the package can require React Native 0.89 or newer (a new major version), or
+- the SDK needs a KlarnaMobileSDK version that is not on CocoaPods trunk (2.18 and later).
 
 ## Gotchas
 

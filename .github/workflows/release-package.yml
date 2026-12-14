@@ -1,0 +1,50 @@
+# Builds the npm tarball that gets published, so no release is packed on a developer machine.
+# It does not publish: see RELEASING.md.
+name: Release package
+
+on:
+  push:
+    branches:
+      - 'release/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Lint, typecheck and test
+        run: yarn lint && yarn typecheck && yarn test
+
+      - name: Pack
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
+
+      - name: Check that the iOS SDK is in the tarball
+        run: |
+          tar -tzf dist/*.tgz > dist/files.txt
+          framework=package/ios/Frameworks/KustomMobileSDK.xcframework
+          for file in \
+            Info.plist \
+            ios-arm64/KustomMobileSDK.framework/KustomMobileSDK \
+            ios-arm64_x86_64-simulator/KustomMobileSDK.framework/KustomMobileSDK; do
+            grep -qx "$framework/$file" dist/files.txt || { echo "::error::Missing $file"; exit 1; }
+          done
+
+      - name: Upload tarball
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 90

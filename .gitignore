@@ -73,6 +73,9 @@ lib/
 
 # CUSTOM
 
+# fetched by scripts/fetch-ios-sdk.sh
+ios/Frameworks/
+
 # pods nonsense
 ios/Pods
 ios/Podfile.lock
