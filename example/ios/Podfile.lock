@@ -6,8 +6,6 @@ PODS:
   - KlarnaMobileSDK (2.8.1):
     - KlarnaMobileSDK/basic (= 2.8.1)
   - KlarnaMobileSDK/basic (2.8.1)
-  - KustomMobileSDK (1.0.5):
-    - KlarnaMobileSDK (~> 2.8.1)
   - RCTDeprecation (0.85.0)
   - RCTRequired (0.85.0)
   - RCTSwiftUI (0.85.0)
@@ -1367,9 +1365,9 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-  - react-native-kustom-inapp-sdk (1.0.5):
+  - react-native-kustom-inapp-sdk (1.1.1):
     - hermes-engine
-    - KustomMobileSDK (= 1.0.5)
+    - KlarnaMobileSDK (~> 2.8.1)
     - RCTRequired
     - RCTTypeSafety
     - React-Core
@@ -1975,7 +1973,6 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - KlarnaMobileSDK
-    - KustomMobileSDK
 
 EXTERNAL SOURCES:
   FBLazyVector:
@@ -2136,7 +2133,6 @@ SPEC CHECKSUMS:
   FBLazyVector: c00c20551d40126351a6783c47ce75f5b374851b
   hermes-engine: c9bdbd20995bb36b5365059c4734185269372430
   KlarnaMobileSDK: 5c3d064082e683353fc76a9fcd771ceea30f0f35
-  KustomMobileSDK: 223385499fe4d83bdd9109353c779f4107d4bbf3
   RCTDeprecation: 3bb167081b134461cfeb875ff7ae1945f8635257
   RCTRequired: 74839f55d5058a133a0bc4569b0afec750957f64
   RCTSwiftUI: 87a316382f3eab4dd13d2a0d0fd2adcce917361a
@@ -2173,7 +2169,7 @@ SPEC CHECKSUMS:
   React-logger: ee47d5f3b59a46a006c65038ed5d0b1143e37510
   React-Mapbuffer: 7f8bfbe3fcb2203db4ccb3975414af8cabe4bcd0
   React-microtasksnativemodule: ca1f33f7c98b76d923f550d39631eb4e05fa9aec
-  react-native-kustom-inapp-sdk: 4416b35f5fcd8746f1a92e52b7d37e8f852e7fbd
+  react-native-kustom-inapp-sdk: dd25472fd26f244351d702e3b287db6dec9b88d3
   react-native-safe-area-context: 8368d1052ccc8fe8725adfb6a83498c8bdb48250
   React-NativeModulesApple: 9c1f8815ebd72cc1c75587fe588513f6dd9cb708
   React-networking: 8f75f882c6794e91e28b458b5bc1461034098c80

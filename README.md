@@ -64,6 +64,8 @@ Maintainers: see [RELEASING.md](RELEASING.md) for how to publish a new version t
 This project is licensed under
 [Apache License, Version 2.0](https://github.com/Kustom-Checkout/react-native-kustom-inapp-sdk/blob/master/LICENSE).
 
+The KustomMobileSDK framework in `ios/Frameworks/` is proprietary to Kustom and is not covered by the Apache License.
+
 <!-- Markdown images & links -->
 [npm-badge]: https://img.shields.io/npm/v/react-native-kustom-inapp-sdk?style=flat-square
 [npm-url]: https://www.npmjs.com/package/react-native-kustom-inapp-sdk

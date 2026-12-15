@@ -185,6 +185,10 @@ jobs:
         with:
           xcode-version: ${{ env.XCODE_VERSION }}
 
+      - name: Fetch Kustom iOS SDK
+        if: env.turbo_cache_hit != 1
+        run: yarn fetch:ios-sdk
+
       - name: Install cocoapods
         if: env.turbo_cache_hit != 1
         run: |

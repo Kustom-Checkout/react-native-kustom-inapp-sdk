@@ -48,5 +48,11 @@ Pod::Spec.new do |s|
    end
   end
 
-  s.dependency 'KustomMobileSDK', '1.0.5'
+  # KustomMobileSDK is bundled in the npm package: from 1.0.6 it is not on CocoaPods trunk.
+  framework = 'ios/Frameworks/KustomMobileSDK.xcframework'
+  unless File.directory?(File.join(__dir__, framework))
+    raise "#{framework} is missing. In a checkout of this repo, run: yarn fetch:ios-sdk"
+  end
+  s.vendored_frameworks = framework
+  s.dependency 'KlarnaMobileSDK', '~> 2.8.1'
 end
