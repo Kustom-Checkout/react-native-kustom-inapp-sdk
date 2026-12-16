@@ -11,6 +11,7 @@ import KustomCheckoutScreen from './checkout/KustomCheckoutScreen';
 import LayoutOptionsScreen from './checkout/LayoutOptionsScreen';
 import LayoutScreen from './checkout/LayoutScreen';
 import { getLayout, type LayoutId } from './checkout/layouts';
+import type { OrderSummary } from './checkout/orderSummary';
 import { useTheme } from './common/ui/theme';
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -87,7 +88,7 @@ type AppStackParamList = {
     shouldDelayLoad: boolean;
     shouldShowConfirmation: boolean;
   };
-  Confirmation: { orderId?: string };
+  Confirmation: { order: OrderSummary };
 };
 
 export default App;

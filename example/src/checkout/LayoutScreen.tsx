@@ -19,15 +19,16 @@ import type { AppStackParamList } from '../App';
 import { useTheme } from '../common/ui/theme';
 import PrimaryButton from '../common/ui/view/PrimaryButton';
 import { getLayout } from './layouts';
+import {
+  updateOrderSummary,
+  type OrderSummary,
+  type ProductEvent,
+} from './orderSummary';
 
 // Same cast as in KustomCheckoutScreen: root pins react 18, example pins react 19.
 const CheckoutView = KustomCheckoutView as unknown as React.ComponentType<
   KustomCheckoutViewProps & React.RefAttributes<KustomCheckoutView>
 >;
-
-type ProductEvent = Parameters<
-  NonNullable<KustomCheckoutViewProps['onEvent']>
->[0];
 
 const HEADER_HEIGHT = 212;
 
@@ -40,7 +41,7 @@ export default function LayoutScreen({ route, navigation }: Props) {
   const { border, page, text } = useTheme();
   const checkoutRef = useRef<KustomCheckoutView>(null);
 
-  const orderId = useRef<string>(undefined);
+  const order = useRef<OrderSummary>({});
   const [shouldLoad, setShouldLoad] = useState(!shouldDelayLoad);
 
   useEffect(() => {
@@ -49,13 +50,11 @@ export default function LayoutScreen({ route, navigation }: Props) {
     }
   }, [shouldLoad, snippet]);
 
-  const handleEvent = ({ action, params }: ProductEvent) => {
-    console.log('onEvent', action, JSON.stringify(params));
-    if (action === 'load') {
-      orderId.current = params.order_id;
-    }
-    if (action === 'complete' && shouldShowConfirmation) {
-      navigation.replace('Confirmation', { orderId: orderId.current });
+  const handleEvent = (event: ProductEvent) => {
+    console.log('onEvent', event.action, JSON.stringify(event.params));
+    order.current = updateOrderSummary(order.current, event);
+    if (event.action === 'complete' && shouldShowConfirmation) {
+      navigation.replace('Confirmation', { order: order.current });
     }
   };
 
