@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Platform,
   Pressable,
@@ -17,6 +17,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppStackParamList } from '../App';
 import { useTheme } from '../common/ui/theme';
+import PrimaryButton from '../common/ui/view/PrimaryButton';
 import { getLayout } from './layouts';
 
 // Same cast as in KustomCheckoutScreen: root pins react 18, example pins react 19.
@@ -24,28 +25,45 @@ const CheckoutView = KustomCheckoutView as unknown as React.ComponentType<
   KustomCheckoutViewProps & React.RefAttributes<KustomCheckoutView>
 >;
 
+type ProductEvent = Parameters<
+  NonNullable<KustomCheckoutViewProps['onEvent']>
+>[0];
+
 const HEADER_HEIGHT = 212;
 
 type Props = NativeStackScreenProps<AppStackParamList, 'Layout'>;
 
 export default function LayoutScreen({ route, navigation }: Props) {
-  const { id, snippet } = route.params;
+  const { id, snippet, shouldDelayLoad, shouldShowConfirmation } = route.params;
   const { hasCustomHeader, hasTallContentAbove, isScrolledByApp } =
     getLayout(id);
   const { border, page, text } = useTheme();
   const checkoutRef = useRef<KustomCheckoutView>(null);
 
+  const orderId = useRef<string>(undefined);
+  const [shouldLoad, setShouldLoad] = useState(!shouldDelayLoad);
+
   useEffect(() => {
-    if (snippet) {
+    if (shouldLoad) {
       checkoutRef.current?.setSnippet(snippet);
     }
-  }, [snippet]);
+  }, [shouldLoad, snippet]);
+
+  const handleEvent = ({ action, params }: ProductEvent) => {
+    console.log('onEvent', action, JSON.stringify(params));
+    if (action === 'load') {
+      orderId.current = params.order_id;
+    }
+    if (action === 'complete' && shouldShowConfirmation) {
+      navigation.replace('Confirmation', { orderId: orderId.current });
+    }
+  };
 
   const checkout = (
     <CheckoutView
       ref={checkoutRef}
       returnUrl="returnUrl://"
-      onEvent={(event) => console.log('onEvent', JSON.stringify(event))}
+      onEvent={handleEvent}
       onError={(error) => console.log('onError', JSON.stringify(error))}
     />
   );
@@ -91,6 +109,15 @@ export default function LayoutScreen({ route, navigation }: Props) {
       ) : (
         checkout
       )}
+      {!shouldLoad && (
+        <View style={styles.delayedLoad} pointerEvents="box-none">
+          <PrimaryButton
+            title="Load checkout"
+            onPress={() => setShouldLoad(true)}
+            testID="loadCheckout"
+          />
+        </View>
+      )}
     </View>
   );
 }
@@ -128,6 +155,11 @@ const styles = StyleSheet.create({
   above: { borderBottomWidth: 1 },
   below: { borderTopWidth: 1 },
   tall: { height: 1300 },
+  delayedLoad: {
+    ...StyleSheet.absoluteFill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   heading: { fontSize: 20, lineHeight: 28, fontWeight: '500' },
   body: { fontSize: 16, lineHeight: 24 },
 });

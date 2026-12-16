@@ -32,21 +32,32 @@ export default function LayoutPreview({ layout }: { layout: Layout }) {
           hasCustomHeader && styles.tallHeader,
         ]}
       />
-      <View style={[styles.content, isScrolledByApp && styles.page]}>
-        {isScrolledByApp && lines(hasTallContentAbove ? 6 : 2)}
+      <View
+        style={[
+          styles.content,
+          isScrolledByApp && styles.page,
+          (hasTallContentAbove || hasCustomHeader) && styles.continues,
+        ]}
+      >
+        {isScrolledByApp && lines(hasTallContentAbove ? 5 : 2)}
         <View style={[styles.checkout, { backgroundColor: text }]} />
-        {isScrolledByApp && !hasTallContentAbove && lines(2)}
+        {isScrolledByApp &&
+          !hasTallContentAbove &&
+          !hasCustomHeader &&
+          lines(2)}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  phone: { width: 36, height: 54, borderWidth: 1.5, overflow: 'hidden' },
+  phone: { width: 32, height: 48, borderWidth: 1.5, overflow: 'hidden' },
   header: { height: 5 },
   tallHeader: { height: 14 },
   content: { flex: 1 },
   page: { padding: 4, gap: 3 },
+  // The checkout goes on below the edge of the screen.
+  continues: { paddingBottom: 0 },
   line: { height: 2 },
   shortLine: { width: '60%' },
   checkout: { flex: 1 },

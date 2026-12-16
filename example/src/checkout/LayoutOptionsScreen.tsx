@@ -2,9 +2,9 @@ import { useState } from 'react';
 import {
   Keyboard,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
@@ -13,6 +13,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppStackParamList } from '../App';
 import { useTheme } from '../common/ui/theme';
+import PrimaryButton from '../common/ui/view/PrimaryButton';
 import testProps from '../common/util/TestProps';
 import { getPresetSnippet } from '../common/util/presetSnippet';
 import LayoutCard from './LayoutCard';
@@ -27,7 +28,8 @@ export default function LayoutOptionsScreen({ navigation, route }: Props) {
     getPresetSnippet(route.params?.presetSnippet)
   );
   const [selectedId, setSelectedId] = useState<LayoutId>('fullScreen');
-  const canOpen = snippet.trim() !== '';
+  const [shouldShowConfirmation, setShouldShowConfirmation] = useState(true);
+  const [shouldDelayLoad, setShouldDelayLoad] = useState(false);
 
   return (
     <View style={[styles.screen, { backgroundColor: page }]}>
@@ -82,6 +84,25 @@ export default function LayoutOptionsScreen({ navigation, route }: Props) {
             ))}
           </View>
         </View>
+
+        <View style={styles.section}>
+          <SectionHeading title="Options" />
+          <View style={styles.options}>
+            <OptionSwitch
+              title="Show confirmation page"
+              isOn={shouldShowConfirmation}
+              onChange={setShouldShowConfirmation}
+              testID="showConfirmation"
+            />
+            <OptionSwitch
+              title="Delay load"
+              hint="Load the checkout when you tap a button."
+              isOn={shouldDelayLoad}
+              onChange={setShouldDelayLoad}
+              testID="delayLoad"
+            />
+          </View>
+        </View>
       </ScrollView>
 
       <View
@@ -94,30 +115,25 @@ export default function LayoutOptionsScreen({ navigation, route }: Props) {
           },
         ]}
       >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !canOpen }}
-          disabled={!canOpen}
+        <PrimaryButton
+          title="Open checkout"
+          isDisabled={snippet.trim() === ''}
           onPress={() =>
-            navigation.navigate('Layout', { id: selectedId, snippet })
+            navigation.navigate('Layout', {
+              id: selectedId,
+              snippet,
+              shouldDelayLoad,
+              shouldShowConfirmation,
+            })
           }
-          style={[
-            styles.button,
-            { backgroundColor: text },
-            !canOpen && styles.disabledButton,
-          ]}
-          {...testProps('openCheckout')}
-        >
-          <Text style={[styles.buttonText, { color: page }]}>
-            Open checkout
-          </Text>
-        </Pressable>
+          testID="openCheckout"
+        />
       </View>
     </View>
   );
 }
 
-function SectionHeading({ title, hint }: { title: string; hint: string }) {
+function SectionHeading({ title, hint }: { title: string; hint?: string }) {
   const { text } = useTheme();
 
   return (
@@ -128,29 +144,65 @@ function SectionHeading({ title, hint }: { title: string; hint: string }) {
       >
         {title}
       </Text>
-      <Text style={[styles.hint, { color: text }]}>{hint}</Text>
+      {hint && <Text style={[styles.hint, { color: text }]}>{hint}</Text>}
+    </View>
+  );
+}
+
+function OptionSwitch({
+  title,
+  hint,
+  isOn,
+  onChange,
+  testID,
+}: {
+  title: string;
+  hint?: string;
+  isOn: boolean;
+  onChange: (isOn: boolean) => void;
+  testID: string;
+}) {
+  const { border, surface, text } = useTheme();
+
+  return (
+    <View style={styles.option}>
+      <View style={styles.optionTexts}>
+        <Text style={[styles.optionTitle, { color: text }]}>{title}</Text>
+        {hint && <Text style={[styles.hint, { color: text }]}>{hint}</Text>}
+      </View>
+      <Switch
+        accessibilityLabel={title}
+        accessibilityHint={hint}
+        value={isOn}
+        onValueChange={onChange}
+        trackColor={{ true: text, false: border }}
+        thumbColor={surface}
+        ios_backgroundColor={border}
+        testID={testID}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: 24, gap: 24 },
-  section: { gap: 12 },
-  heading: { fontSize: 20, lineHeight: 28, fontWeight: '500' },
-  hint: { fontSize: 14, lineHeight: 20 },
-  inputBox: { height: 80, padding: 12, borderWidth: 1 },
+  content: { paddingHorizontal: 24, paddingVertical: 20, gap: 20 },
+  section: { gap: 8 },
+  heading: { fontSize: 18, lineHeight: 24, fontWeight: '500' },
+  hint: { fontSize: 13, lineHeight: 18 },
+  inputBox: { height: 64, padding: 10, borderWidth: 1 },
   input: {
     flex: 1,
     padding: 0,
     paddingTop: 0,
-    fontSize: 13,
+    fontSize: 12,
     textAlignVertical: 'top',
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   cards: { gap: 8 },
   footer: { borderTopWidth: 1, paddingHorizontal: 24, paddingTop: 12 },
-  button: { height: 48, alignItems: 'center', justifyContent: 'center' },
-  disabledButton: { opacity: 0.35 },
-  buttonText: { fontSize: 16, fontWeight: '500' },
+  options: { gap: 12 },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  optionTexts: { flex: 1 },
+  optionTitle: { fontSize: 15, lineHeight: 20 },
 });

@@ -6,6 +6,7 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from './home/HomeScreen';
+import ConfirmationScreen from './checkout/ConfirmationScreen';
 import KustomCheckoutScreen from './checkout/KustomCheckoutScreen';
 import LayoutOptionsScreen from './checkout/LayoutOptionsScreen';
 import LayoutScreen from './checkout/LayoutScreen';
@@ -16,7 +17,13 @@ const Stack = createNativeStackNavigator<AppStackParamList>();
 
 const AppStack = ({ snippet }: { snippet?: string }) => {
   return (
-    <Stack.Navigator initialRouteName="Home">
+    <Stack.Navigator
+      initialRouteName="Home"
+      screenOptions={{
+        headerBackButtonDisplayMode: 'minimal',
+        headerTitleAlign: 'center',
+      }}
+    >
       <Stack.Screen
         name="Home"
         component={HomeScreen}
@@ -31,7 +38,7 @@ const AppStack = ({ snippet }: { snippet?: string }) => {
         name="LayoutOptions"
         component={LayoutOptionsScreen}
         initialParams={{ presetSnippet: snippet }}
-        options={{ title: 'Checkout layouts', headerBackTitle: 'Back' }}
+        options={{ title: 'Checkout' }}
       />
       <Stack.Screen
         name="Layout"
@@ -41,6 +48,7 @@ const AppStack = ({ snippet }: { snippet?: string }) => {
           headerShown: !getLayout(route.params.id).hasCustomHeader,
         })}
       />
+      <Stack.Screen name="Confirmation" component={ConfirmationScreen} />
     </Stack.Navigator>
   );
 };
@@ -48,11 +56,11 @@ const AppStack = ({ snippet }: { snippet?: string }) => {
 function App({ snippet }: { snippet?: string }) {
   const isDark = useColorScheme() === 'dark';
   const base = isDark ? DarkTheme : DefaultTheme;
-  const { border, page, text } = useTheme();
+  const { bar, border, page, text } = useTheme();
   const colors = {
     ...base.colors,
     background: page,
-    card: page,
+    card: bar,
     border,
     text,
     primary: text,
@@ -73,7 +81,13 @@ type AppStackParamList = {
   Home: undefined;
   KustomCheckout: { presetSnippet?: string } | undefined;
   LayoutOptions: { presetSnippet?: string } | undefined;
-  Layout: { id: LayoutId; snippet: string };
+  Layout: {
+    id: LayoutId;
+    snippet: string;
+    shouldDelayLoad: boolean;
+    shouldShowConfirmation: boolean;
+  };
+  Confirmation: { orderId?: string };
 };
 
 export default App;

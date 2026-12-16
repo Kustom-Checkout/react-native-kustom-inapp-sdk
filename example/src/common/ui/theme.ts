@@ -6,6 +6,7 @@ type Theme = {
   selected: string;
   border: string;
   text: string;
+  bar: string;
 };
 
 // Kustom Design System, "Pages and tools".
@@ -15,6 +16,7 @@ const light: Theme = {
   selected: '#F8F5E5',
   border: '#D4CFBC',
   text: '#161616',
+  bar: '#EAFE53',
 };
 
 const dark: Theme = {
@@ -23,6 +25,7 @@ const dark: Theme = {
   selected: '#262626',
   border: '#3A3A38',
   text: '#FDFBF4',
+  bar: '#161616',
 };
 
 export const useTheme = () => (useColorScheme() === 'dark' ? dark : light);
