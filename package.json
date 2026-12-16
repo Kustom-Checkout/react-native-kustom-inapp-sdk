@@ -26,6 +26,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "CHANGELOG.md",
     "!ios/build",
     "!ios/Podfile",
     "!ios/Pods",

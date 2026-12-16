@@ -28,6 +28,7 @@ public class KustomEventHandlerEventsUtil {
     private static final String PARAM_NAME_ACTION = "action";
     private static final String PARAM_NAME_PARAMS = "params";
     private static final String PARAM_NAME_PRODUCT_EVENT = "productEvent";
+    private static final String PARAM_NAME_ERROR = "error";
 
     public static <T extends View> void sendKustomProductEvent(@NonNull ComponentEventSender<T> componentEventSender, @Nullable View view, @NonNull KustomProductEvent kustomProductEvent) {
         String stringifiedParams = ParserUtil.INSTANCE.toJson(DynamicMapSerializer.INSTANCE, kustomProductEvent.getParams());
@@ -48,9 +49,9 @@ public class KustomEventHandlerEventsUtil {
             put(PARAM_NAME_IS_FATAL, kustomMobileSDKError.isFatal());
         }});
         WritableMap params = ArgumentsUtil.createMap(new HashMap<String, Object>() {{
-            put(PARAM_NAME_PRODUCT_EVENT, eventMap);
+            put(PARAM_NAME_ERROR, eventMap);
         }});
-        componentEventSender.postEventForView(view, EVENT_NAME_ON_EVENT, params);
+        componentEventSender.postEventForView(view, EVENT_NAME_ON_ERROR, params);
     }
     public static ReadableMap createMapFrom(HashMap<String, Object> map) {
         WritableMap writableMap = ArgumentsUtil.createMap(new HashMap<String, Object>());
