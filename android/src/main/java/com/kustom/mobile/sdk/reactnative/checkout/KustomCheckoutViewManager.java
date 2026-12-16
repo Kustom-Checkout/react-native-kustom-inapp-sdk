@@ -154,6 +154,23 @@ public class KustomCheckoutViewManager extends RNKustomCheckoutViewSpec<ResizeOb
         return view;
     }
 
+    @Override
+    public void onDropViewInstance(@NonNull ResizeObserverWrapperView<KustomCheckoutView> view) {
+        Runnable pendingRetry = pendingRetryMap.remove(view);
+        if (pendingRetry != null) {
+            handler.removeCallbacks(pendingRetry);
+        }
+        Runnable pendingFallback = fallbackInjectionMap.remove(view);
+        if (pendingFallback != null) {
+            handler.removeCallbacks(pendingFallback);
+        }
+        setSnippetRetriesMap.remove(view);
+        viewToDispatcher.remove(view);
+        // Each wrapper references its checkout view, so the weak keys alone never let go of either.
+        checkoutViewToResizeObserverWrapperMap.remove(view.getView());
+        super.onDropViewInstance(view);
+    }
+
     /**
      * Exposes direct event types that will be accessible as prop "callbacks" from RN.
      * <p>
