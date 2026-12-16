@@ -17,6 +17,9 @@ end
 target 'KustomInappSdkExample' do
   config = use_native_modules!
 
+  # Autolinking already adds this pod. Declaring it again brings in its unit tests (ios/Tests).
+  pod 'react-native-kustom-inapp-sdk', :path => '../..', :testspecs => ['RNKustomMobileSDKTests']
+
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
@@ -30,5 +33,13 @@ target 'KustomInappSdkExample' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # The unit test targets inherit the podspec's iOS 10, which Xcode no longer builds.
+    installer.pods_project.targets.each do |target|
+      next unless target.name.include?('-Unit-')
+      target.build_configurations.each do |build_config|
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+      end
+    end
   end
 end

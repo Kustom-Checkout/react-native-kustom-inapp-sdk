@@ -61,10 +61,6 @@ jobs:
   # example/android's Gradle graph. Never wired into CI before this workflow existed -
   # verified passing locally first. No turbo caching, unlike build-android: this needs to
   # run every time as a correctness signal, not just when the example app changes.
-  #
-  # test:ios is intentionally NOT wired in here: ios/Configs/Tests is an empty scaffolded
-  # test target with no actual test source files, so there's nothing to run yet. Needs a
-  # real test target written before it can be added.
   test-android:
     runs-on: ubuntu-latest
 
@@ -88,6 +84,41 @@ jobs:
 
       - name: Run native Android unit tests
         run: yarn test:android
+
+  # XCTest for the SDK's own ios/ code (ios/Tests/**), run through example/ios's Pods project.
+  # No turbo caching, for the same reason as test-android.
+  test-ios:
+    runs-on: macos-latest
+
+    env:
+      XCODE_VERSION: 26
+      RCT_USE_RN_DEP: 1
+      RCT_USE_PREBUILT_RNCORE: 1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Use appropriate Xcode version
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: ${{ env.XCODE_VERSION }}
+
+      - name: Fetch Kustom iOS SDK
+        run: yarn fetch:ios-sdk
+
+      - name: Install cocoapods
+        run: |
+          cd example
+          bundle install
+          bundle exec pod repo update --verbose
+          bundle exec pod install --project-directory=ios
+
+      - name: Run native iOS unit tests
+        run: yarn test:ios
 
   build-android:
     runs-on: ubuntu-latest
