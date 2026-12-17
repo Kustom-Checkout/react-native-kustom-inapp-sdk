@@ -2,7 +2,7 @@
 
 Changes that affect apps using `react-native-kustom-inapp-sdk`.
 
-## Unreleased
+## 1.1.2 - 2026-12-17
 
 ### Fixed
 
@@ -27,3 +27,7 @@ Changes that affect apps using `react-native-kustom-inapp-sdk`.
   height of the whole checkout, so the checkout opened Swish in fullscreen, over your header,
   even when there was room to open it in place. Checkouts inside a scroll view still open Swish
   in fullscreen. Nothing to change in your app.
+
+- **Android: closed checkouts are now released from memory.** Until now, every checkout that had
+  been closed stayed in memory, including its web view, so an app that opened the checkout many
+  times used more and more memory. Nothing to change in your app.
