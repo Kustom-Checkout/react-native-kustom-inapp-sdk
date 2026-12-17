@@ -28,9 +28,8 @@
     "*.podspec",
     "CHANGELOG.md",
     "!ios/build",
-    "!ios/Podfile",
-    "!ios/Pods",
-    "!ios/RNKustomMobileSDK.xcworkspace",
+    "!ios/Tests",
+    "!android/src/test",
     "!android/build",
     "!android/gradle",
     "!android/gradlew",
@@ -53,7 +52,7 @@
     "clean": "del-cli android/build ios/build example/android/build example/android/app/build example/ios/build",
     "pods": "pod-install --quiet",
     "test:android": "cd example/android && ./gradlew :react-native-kustom-inapp-sdk:testDebugUnitTest && cd ../..",
-    "test:ios": "cd ios && xcodebuild test -workspace RNKustomMobileSDK.xcworkspace -scheme RNKustomMobileSDK -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 16'",
+    "test:ios": "bash scripts/test-ios.sh",
     "example": "yarn workspace react-native-kustom-inapp-sdk-example"
   },
   "workspaces": [

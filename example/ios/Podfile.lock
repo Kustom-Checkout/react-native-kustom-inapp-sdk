@@ -6,6 +6,7 @@ PODS:
   - KlarnaMobileSDK (2.8.1):
     - KlarnaMobileSDK/basic (= 2.8.1)
   - KlarnaMobileSDK/basic (2.8.1)
+  - OCMock (3.9.4)
   - RCTDeprecation (0.85.0)
   - RCTRequired (0.85.0)
   - RCTSwiftUI (0.85.0)
@@ -1388,6 +1389,30 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - react-native-kustom-inapp-sdk/RNKustomMobileSDKTests (1.1.1):
+    - hermes-engine
+    - KlarnaMobileSDK (~> 2.8.1)
+    - OCMock
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-Core-prebuilt
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - react-native-safe-area-context (5.9.1):
     - hermes-engine
     - RCTRequired
@@ -1932,6 +1957,7 @@ DEPENDENCIES:
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
   - react-native-kustom-inapp-sdk (from `../..`)
+  - react-native-kustom-inapp-sdk/RNKustomMobileSDKTests (from `../..`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - React-NativeModulesApple (from `../node_modules/react-native/ReactCommon/react/nativemodule/core/platform/ios`)
   - React-networking (from `../node_modules/react-native/ReactCommon/react/networking`)
@@ -1973,6 +1999,7 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - KlarnaMobileSDK
+    - OCMock
 
 EXTERNAL SOURCES:
   FBLazyVector:
@@ -2133,6 +2160,7 @@ SPEC CHECKSUMS:
   FBLazyVector: c00c20551d40126351a6783c47ce75f5b374851b
   hermes-engine: c9bdbd20995bb36b5365059c4734185269372430
   KlarnaMobileSDK: 5c3d064082e683353fc76a9fcd771ceea30f0f35
+  OCMock: 589f2c84dacb1f5aaf6e4cec1f292551fe748e74
   RCTDeprecation: 3bb167081b134461cfeb875ff7ae1945f8635257
   RCTRequired: 74839f55d5058a133a0bc4569b0afec750957f64
   RCTSwiftUI: 87a316382f3eab4dd13d2a0d0fd2adcce917361a
@@ -2169,7 +2197,7 @@ SPEC CHECKSUMS:
   React-logger: ee47d5f3b59a46a006c65038ed5d0b1143e37510
   React-Mapbuffer: 7f8bfbe3fcb2203db4ccb3975414af8cabe4bcd0
   React-microtasksnativemodule: ca1f33f7c98b76d923f550d39631eb4e05fa9aec
-  react-native-kustom-inapp-sdk: dd25472fd26f244351d702e3b287db6dec9b88d3
+  react-native-kustom-inapp-sdk: f48e73956dcaf35cf12747277882949e65ede510
   react-native-safe-area-context: 8368d1052ccc8fe8725adfb6a83498c8bdb48250
   React-NativeModulesApple: 9c1f8815ebd72cc1c75587fe588513f6dd9cb708
   React-networking: 8f75f882c6794e91e28b458b5bc1461034098c80
@@ -2208,6 +2236,6 @@ SPEC CHECKSUMS:
   RNScreens: eeca9fe79bacbb2de611b8d1baf20aa6e35c826b
   Yoga: e83c3121d079541e69f3c5c623faaaf933fb5812
 
-PODFILE CHECKSUM: c54a62938737857c002038687c6edd4071d1e382
+PODFILE CHECKSUM: 6f4eba762acfe42e4ef554fe62d6faf6aa8a0f5f
 
 COCOAPODS: 1.16.2

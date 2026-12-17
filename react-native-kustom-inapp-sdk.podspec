@@ -21,6 +21,8 @@ Pod::Spec.new do |s|
 
   s.test_spec 'RNKustomMobileSDKTests' do |test_spec|
     test_spec.source_files = 'ios/Tests/**/*.{h,m,mm,swift}'
+    # KustomCheckoutView is a web view, so the tests need a host app.
+    test_spec.requires_app_host = true
     test_spec.dependency 'OCMock'
   end
 
