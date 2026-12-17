@@ -23,6 +23,9 @@ git checkout main && git pull                       # must be clean
 npm view react-native-kustom-inapp-sdk version      # what's ACTUALLY live
 ```
 
+In `CHANGELOG.md`, rename `Unreleased` to the new version and date. Paste that entry at the top
+of the GitHub release notes too, since `--generate-notes` only lists PR titles.
+
 Bump, then merge via PR:
 
 ```shell
