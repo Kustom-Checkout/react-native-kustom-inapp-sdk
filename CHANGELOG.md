@@ -16,3 +16,14 @@ Changes that affect apps using `react-native-kustom-inapp-sdk`.
     treating an error as the end of the checkout.
   - If you detected Android errors as an `onEvent` call without an `action`, that call no
     longer happens. Use `onError`.
+
+- **Android: the checkout could be empty in apps built with R8 optimization.** In release builds
+  that use `proguard-android-optimize.txt`, `KustomCheckoutView` could stay at height 0, so the
+  checkout was missing although it loaded and `onEvent` received `load`. There was no error. This
+  affected every version since 1.0.0. Nothing to change in your app.
+
+- **Android: Swish no longer covers your app's header in full-screen checkouts.** The checkout's
+  web view now fills the space you give `KustomCheckoutView`, as on iOS. Before, it took the
+  height of the whole checkout, so the checkout opened Swish in fullscreen, over your header,
+  even when there was room to open it in place. Checkouts inside a scroll view still open Swish
+  in fullscreen. Nothing to change in your app.
