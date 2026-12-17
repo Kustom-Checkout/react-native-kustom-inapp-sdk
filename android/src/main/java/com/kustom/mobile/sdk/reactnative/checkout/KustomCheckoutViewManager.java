@@ -135,7 +135,8 @@ public class KustomCheckoutViewManager extends RNKustomCheckoutViewSpec<ResizeOb
             if (resizeObserverWrapperView == null || eventDispatcher == null) {
                 return;
             }
-            eventSender.sendOnResizedEvent(resizeObserverWrapperView.getView(), newHeight);
+            // Heights arrive on a WebView thread, and the sender reads a map that the main thread changes.
+            handler.post(() -> eventSender.sendOnResizedEvent(resizeObserverWrapperView.getView(), newHeight));
         });
         view.addJavascriptInterfaceToWebView();
 
