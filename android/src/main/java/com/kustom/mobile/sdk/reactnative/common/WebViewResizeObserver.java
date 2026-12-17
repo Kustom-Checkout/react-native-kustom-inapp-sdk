@@ -4,8 +4,6 @@ import android.os.Build;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
-import java.lang.ref.WeakReference;
-
 public class WebViewResizeObserver {
     /**
      * The interface between the wrapper and listener class
@@ -21,11 +19,11 @@ public class WebViewResizeObserver {
     }
 
     private static final String JS_INTERFACE_NAME = "NativeResizeObserver";
-    private final WeakReference<WebViewResizeObserverCallback> callback;
+    private final WebViewResizeObserverCallback callback;
     private final TargetElement targetElement;
 
     public WebViewResizeObserver(WebViewResizeObserverCallback callback, TargetElement targetElement) {
-        this.callback = new WeakReference<>(callback);
+        this.callback = callback;
         this.targetElement = targetElement;
     }
 
@@ -57,10 +55,7 @@ public class WebViewResizeObserver {
      * @param value The updated height value to send to wrapper
      */
     private void sendHeightValue(int value) {
-        WebViewResizeObserverCallback callbackInstance = callback.get();
-        if (callbackInstance != null) {
-            callbackInstance.onResized(value);
-        }
+        callback.onResized(value);
     }
 
     private void injectScript(WebView webView, String script) {

@@ -15,8 +15,6 @@ import androidx.annotation.Nullable;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.kustom.mobile.sdk.reactnative.common.WebViewResizeObserver;
 
-import java.lang.ref.WeakReference;
-
 public class ResizeObserverWrapperView<T extends ViewGroup> extends WrapperView<T> {
 
     public interface OnResizedListener<T extends ViewGroup> {
@@ -24,8 +22,6 @@ public class ResizeObserverWrapperView<T extends ViewGroup> extends WrapperView<
     }
 
     private WebViewResizeObserver webViewResizeObserver;
-    private WebViewResizeObserver.WebViewResizeObserverCallback webViewResizeObserverCallback;
-    private OnResizedListener<T> onResizedListener;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     public ResizeObserverWrapperView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
@@ -37,26 +33,16 @@ public class ResizeObserverWrapperView<T extends ViewGroup> extends WrapperView<
     }
 
     public void initiateWebViewResizeObserver(WebViewResizeObserver.TargetElement targetElement, OnResizedListener<T> onResizedListener) {
-        this.onResizedListener = onResizedListener;
-        this.webViewResizeObserverCallback = new WebViewResizeObserver.WebViewResizeObserverCallback() {
-
-            private final WeakReference<OnResizedListener<T>> onResizedListenerWeakReference = new WeakReference<>(ResizeObserverWrapperView.this.onResizedListener);
-
-            @Override
-            public void onResized(int value) {
-                OnResizedListener<T> listener = onResizedListenerWeakReference.get();
-                if (listener != null) {
-                    listener.onResized(ResizeObserverWrapperView.this, value);
-                    int height = convertDpToPx(value);
-                    for (int i = 0; i < getChildCount(); i++) {
-                        View view = getChildAt(i);
-                        setViewHeight(view, height);
-                        setViewHeight(findWebView(getView()), height);
-                    }
-                }
+        // Held strongly: a weak reference lets the height get lost, as R8 removes fields that are only written.
+        this.webViewResizeObserver = new WebViewResizeObserver(value -> {
+            onResizedListener.onResized(this, value);
+            int height = convertDpToPx(value);
+            for (int i = 0; i < getChildCount(); i++) {
+                View view = getChildAt(i);
+                setViewHeight(view, height);
+                setViewHeight(findWebView(getView()), height);
             }
-        };
-        this.webViewResizeObserver = new WebViewResizeObserver(webViewResizeObserverCallback, targetElement);
+        }, targetElement);
     }
 
     private void setViewHeight(View view, int heightInPx) {
