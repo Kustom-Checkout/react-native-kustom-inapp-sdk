@@ -1366,7 +1366,7 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-  - react-native-kustom-inapp-sdk (1.1.1):
+  - react-native-kustom-inapp-sdk (1.1.2):
     - hermes-engine
     - KlarnaMobileSDK (~> 2.8.1)
     - RCTRequired
@@ -1389,7 +1389,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-kustom-inapp-sdk/RNKustomMobileSDKTests (1.1.1):
+  - react-native-kustom-inapp-sdk/RNKustomMobileSDKTests (1.1.2):
     - hermes-engine
     - KlarnaMobileSDK (~> 2.8.1)
     - OCMock
@@ -2197,7 +2197,7 @@ SPEC CHECKSUMS:
   React-logger: ee47d5f3b59a46a006c65038ed5d0b1143e37510
   React-Mapbuffer: 7f8bfbe3fcb2203db4ccb3975414af8cabe4bcd0
   React-microtasksnativemodule: ca1f33f7c98b76d923f550d39631eb4e05fa9aec
-  react-native-kustom-inapp-sdk: f48e73956dcaf35cf12747277882949e65ede510
+  react-native-kustom-inapp-sdk: a71d386c386265032646c4e866228122519af8b1
   react-native-safe-area-context: 8368d1052ccc8fe8725adfb6a83498c8bdb48250
   React-NativeModulesApple: 9c1f8815ebd72cc1c75587fe588513f6dd9cb708
   React-networking: 8f75f882c6794e91e28b458b5bc1461034098c80

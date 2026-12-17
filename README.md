@@ -55,9 +55,23 @@ allprojects {
 }
 ```
 
+## Changelog
+
+See [CHANGELOG.md](https://github.com/Kustom-Checkout/react-native-kustom-inapp-sdk/blob/main/CHANGELOG.md) for what changed in each version.
+
 ## Releasing
 
-Maintainers: see [RELEASING.md](RELEASING.md) for how to publish a new version to npm.
+Maintainers: publishing to npm is manual. [RELEASING.md](RELEASING.md) has the commands, the npm
+token setup and the known pitfalls.
+
+1. Branch `release/<x.y.z>` from an up-to-date `main`.
+2. In `CHANGELOG.md`, rename `Unreleased` to the version and date.
+3. Run `npm version <x.y.z> --no-git-tag-version`, then `yarn fetch:ios-sdk` and `pod install` in `example/ios`.
+4. Commit as `chore: release <x.y.z>`, open a pull request and merge it.
+5. Run the **Release package** workflow on `main` and download the tarball.
+6. Compare the tarball with the latest one on npm.
+7. `npm publish` the downloaded tarball.
+8. Tag `v<x.y.z>` on the commit the workflow built, push the tag and create the GitHub release.
 
 ## License
 

@@ -30,6 +30,7 @@ Bump, then merge via PR:
 
 ```shell
 npm version <x.y.z> --no-git-tag-version
+yarn fetch:ios-sdk && (cd example/ios && pod install)   # updates the version in Podfile.lock
 ```
 
 The tarball is built by the **Release package** workflow, not on your machine. It runs on

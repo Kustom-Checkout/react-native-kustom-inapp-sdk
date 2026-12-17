@@ -1,7 +1,7 @@
 {
   "name": "react-native-kustom-inapp-sdk",
   "title": "Kustom Mobile SDK React Native",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "kustomIosSdk": {
     "version": "1.0.6",
     "sha256": "6d6168aafe633c311a7b9c6891e60e9d9dfba75b9170a679b403d17f764c8e58"
