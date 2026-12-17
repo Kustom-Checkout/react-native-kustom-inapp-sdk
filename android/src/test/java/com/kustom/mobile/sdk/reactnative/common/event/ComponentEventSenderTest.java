@@ -1,6 +1,6 @@
 package com.kustom.mobile.sdk.reactnative.common.event;
 
-import android.os.SystemClock;
+import android.os.Looper;
 import android.view.View;
 
 import com.facebook.react.bridge.WritableMap;
@@ -14,18 +14,19 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 
-@RunWith(MockitoJUnitRunner.class)
+@RunWith(RobolectricTestRunner.class)
 public class ComponentEventSenderTest {
 
     private MockedStatic<UIManagerHelper> mockedStaticUiManagerHelper;
-    private MockedStatic<SystemClock> mockedStaticSystemClock;
     private TestEventSender testEventSender;
     private View view;
     private EventDispatcher eventDispatcher;
@@ -42,13 +43,11 @@ public class ComponentEventSenderTest {
 
         mockedStaticUiManagerHelper = Mockito.mockStatic(UIManagerHelper.class);
         Mockito.when(UIManagerHelper.getEventDispatcherForReactTag(Mockito.any(), Mockito.anyInt())).thenAnswer(invocation -> eventDispatcher);
-        mockedStaticSystemClock = Mockito.mockStatic(SystemClock.class);
     }
 
     @After
     public void teardown() {
         mockedStaticUiManagerHelper.close();
-        mockedStaticSystemClock.close();
     }
 
     @Test
@@ -72,6 +71,27 @@ public class ComponentEventSenderTest {
 
         // Then
         Mockito.verify(eventDispatcher).dispatchEvent(Mockito.any(ComponentEvent.class));
+    }
+
+    @Test
+    public void testPostTestEventForViewFromBackgroundThreadDispatchesOnMainThread() throws InterruptedException {
+        // Given
+        AtomicReference<Thread> dispatchThread = new AtomicReference<>();
+        Mockito.doAnswer(invocation -> {
+            dispatchThread.set(Thread.currentThread());
+            return null;
+        }).when(eventDispatcher).dispatchEvent(Mockito.any(ComponentEvent.class));
+
+        // When
+        Thread background = new Thread(() -> testEventSender.postTestEventForView(view, null));
+        background.start();
+        background.join();
+
+        // Then
+        Mockito.verify(eventDispatcher, Mockito.never()).dispatchEvent(Mockito.any(ComponentEvent.class));
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Mockito.verify(eventDispatcher).dispatchEvent(Mockito.any(ComponentEvent.class));
+        Assert.assertEquals(Looper.getMainLooper().getThread(), dispatchThread.get());
     }
 
     private class TestEventSender extends ComponentEventSender<View> {

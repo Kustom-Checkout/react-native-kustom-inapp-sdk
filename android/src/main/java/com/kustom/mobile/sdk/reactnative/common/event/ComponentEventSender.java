@@ -1,5 +1,7 @@
 package com.kustom.mobile.sdk.reactnative.common.event;
 
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -37,6 +39,12 @@ public abstract class ComponentEventSender<T extends View> {
     }
 
     protected void postEventForView(@Nullable View view, @NonNull String eventName, @Nullable WritableMap params) {
+        // The map is a WeakHashMap that the view manager changes on the main thread, and some events,
+        // such as the web view's height, arrive on a background thread.
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            new Handler(Looper.getMainLooper()).post(() -> postEventForView(view, eventName, params));
+            return;
+        }
         T viewReference = getView(view);
         if (viewReference != null) {
             EventDispatcher eventDispatcher = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) viewReference.getContext(), viewReference.getId());
