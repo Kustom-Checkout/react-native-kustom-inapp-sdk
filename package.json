@@ -143,5 +143,9 @@
         "RNKustomCheckoutView": "KustomCheckoutViewWrapper"
       }
     }
+  },
+  "resolutions": {
+    "node-gyp": "^13.2.0",
+    "fast-xml-parser": "^5.12.1"
   }
 }
