@@ -106,15 +106,12 @@ export class KustomCheckoutView extends Component<
         ) => {
           const newHeight = Number(event.nativeEvent.height);
           if (newHeight !== this.state.nativeViewHeight) {
-            console.log(`onResized: new height is ${newHeight}`);
             this.setState({ nativeViewHeight: newHeight });
           }
         }}
         onCheckoutViewReady={() => {
           this.isCheckoutViewReady = true;
-          console.log('Native checkout view is ready.');
           if (this.snippet) {
-            console.log('Setting the snippet...');
             this.setSnippet(this.snippet);
             this.snippet = null;
           }
@@ -128,10 +125,6 @@ export class KustomCheckoutView extends Component<
     const view = this.checkoutViewRef.current;
     if (view != null && this.isCheckoutViewReady) {
       RNKustomCheckoutViewCommands.setSnippet(view, snippet);
-    } else {
-      console.log(
-        'setSnippet: checkout view is not ready yet. Will set snippet once ready.'
-      );
     }
   };
 
@@ -140,7 +133,7 @@ export class KustomCheckoutView extends Component<
     if (view != null && this.isCheckoutViewReady) {
       RNKustomCheckoutViewCommands.suspend(view);
     } else {
-      console.log('suspend: checkout view is not ready.');
+      console.warn('suspend: checkout view is not ready.');
     }
   };
 
@@ -149,7 +142,7 @@ export class KustomCheckoutView extends Component<
     if (view != null && this.isCheckoutViewReady) {
       RNKustomCheckoutViewCommands.resume(view);
     } else {
-      console.log('resume: checkout view is not ready.');
+      console.warn('resume: checkout view is not ready.');
     }
   };
 }

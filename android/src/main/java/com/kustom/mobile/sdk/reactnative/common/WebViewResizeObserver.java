@@ -88,29 +88,21 @@ public class WebViewResizeObserver {
         StringBuilder scriptBuilder = new StringBuilder();
         switch (targetElement) {
             case PAYMENT_CONTAINER:
-                scriptBuilder.append("console.log('Resize observer injection started');\n");
                 scriptBuilder.append("const container = document.querySelector('#payment-container');\n");
-                scriptBuilder.append("console.log('Resize observer container selected: ', container);\n");
                 scriptBuilder.append("const resizeObserver = new ResizeObserver((entries) => {\n" +
-                        "    console.log('Container size changed.', entries);\n" +
                         "    for (let entry of entries) {\n" +
-                        "        console.log('New dimensions found: ', entry);\n" +
                         "        if (entry.contentRect) {\n" +
                         "            const height = entry.contentRect.height;\n" +
                         "            const listener = window.NativeResizeObserver;\n" +
                         "            if (listener != null) {\n" +
                         "                listener.onResized(height);\n" +
-                        "                console.log('Container size sent to native: ', height);\n" +
                         "            }\n" +
                         "        }\n" +
                         "    }\n" +
                         "});\n");
-                scriptBuilder.append("console.log('Resize observer initialized.');\n");
                 scriptBuilder.append("if (container != null) {\n" +
                         "    resizeObserver.observe(container);\n" +
-                        "    console.log('Resize observer set to component.');\n" +
                         "}\n");
-                scriptBuilder.append("console.log('Resize observer injection finished.');");
                 break;
             case CHECKOUT_CONTAINER:
                 scriptBuilder.append("const kcoIframe = document.getElementById('klarna-checkout-iframe')\n");
@@ -123,13 +115,10 @@ public class WebViewResizeObserver {
                         "                            if (listener != null) {\n" +
                         "                                const height = data.args[0];" +
                         "                                listener.onResized(height);\n" +
-                        "                                console.log('Container size sent to native: ', height);\n" +
-                        "                            } else {\n" +
-                        "                                console.log('listener is null!')\n" +
                         "                            }\n" +
                         "                        }\n" +
                         "                    } catch (error) {\n" +
-                        "                        console.log('Could not parse message.data', message);\n" +
+                        "                        // Messages that are not JSON are not resize events.\n" +
                         "                    }\n" +
                         "                 }\n" +
                         "             });\n");

@@ -2,6 +2,13 @@
 
 Changes that affect apps using `react-native-kustom-inapp-sdk`.
 
+## Unreleased
+
+### Changed
+
+- **The SDK no longer writes debug messages to your app's logs.** A `suspend` or `resume` call
+  made before the checkout view is ready is now logged with `console.warn`.
+
 ## 1.1.2 - 2026-12-17
 
 ### Fixed
