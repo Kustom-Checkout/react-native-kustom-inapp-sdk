@@ -19,7 +19,11 @@ class MainActivity : ReactActivity() {
    * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
    */
   override fun createReactActivityDelegate(): ReactActivityDelegate =
-      DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
+      object : DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled) {
+        // Lets a test run preset the snippet: adb shell am start -n kustominappsdk.example/.MainActivity --es snippet "..."
+        override fun getLaunchOptions(): Bundle =
+          Bundle().apply { putString("snippet", intent.getStringExtra("snippet")) }
+      }
 
   // react-navigation requires passing null here to avoid a crash on state restoration
   // https://reactnavigation.org/docs/getting-started/#installing-dependencies-into-a-bare-react-native-project
